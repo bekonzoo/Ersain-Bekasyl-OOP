@@ -1,26 +1,11 @@
-/**
- * Represents a course that holds an array of Student objects (composition).
- */
 public class Course {
     private String courseName;
     private String instructor;
     private Student[] students;
 
-    /**
-     * Creates a course with a fixed-size roster.
-     */
     public Course(String courseName, String instructor, int size) {
-        if (courseName == null || courseName.trim().isEmpty()) {
-            throw new IllegalArgumentException("Course name must not be empty.");
-        }
-        if (instructor == null || instructor.trim().isEmpty()) {
-            throw new IllegalArgumentException("Instructor must not be empty.");
-        }
-        if (size <= 0) {
-            throw new IllegalArgumentException("Course size must be positive.");
-        }
-        this.courseName = courseName.trim();
-        this.instructor = instructor.trim();
+        this.courseName = courseName;
+        this.instructor = instructor;
         this.students = new Student[size];
     }
 
@@ -32,65 +17,54 @@ public class Course {
         return instructor;
     }
 
-    /** Inserts a student at the given index. Returns true on success. */
-    public boolean addStudent(Student s, int index) {
-        if (s == null) {
-            System.out.println("Error: cannot add a null student.");
-            return false;
-        }
+    // puts student into the array at the given index
+    public void addStudent(Student s, int index) {
         if (index < 0 || index >= students.length) {
-            System.out.println("Error: index " + index + " is out of bounds (0.." + (students.length - 1) + ").");
-            return false;
+            System.out.println("Wrong index: " + index);
+        } else if (s == null) {
+            System.out.println("Student is null");
+        } else {
+            students[index] = s;
         }
-        students[index] = s;
-        return true;
     }
 
-    /** Returns the number of enrolled (non-null) students. */
-    public int enrolledCount() {
-        int count = 0;
-        for (Student s : students) {
-            if (s != null) {
-                count++;
-            }
-        }
-        return count;
-    }
-
-    /** Average GPA over enrolled students; 0.0 if nobody is enrolled. */
+    // average GPA of all students in the course
     public double courseAverageGPA() {
-        double sum = 0.0;
+        double sum = 0;
         int count = 0;
-        for (Student s : students) {
-            if (s != null) {
-                sum += s.getGpa();
+        for (int i = 0; i < students.length; i++) {
+            if (students[i] != null) {
+                sum = sum + students[i].getGpa();
                 count++;
             }
         }
-        return count == 0 ? 0.0 : sum / count;
+        if (count == 0) {
+            return 0;
+        }
+        return sum / count;
     }
 
-    /** Returns the enrolled student with the most credits, or null if none. */
+    // student with the biggest number of credits
     public Student highestCreditStudent() {
         Student best = null;
-        for (Student s : students) {
-            if (s != null && (best == null || s.getCredits() > best.getCredits())) {
-                best = s;
+        for (int i = 0; i < students.length; i++) {
+            if (students[i] != null) {
+                if (best == null || students[i].getCredits() > best.getCredits()) {
+                    best = students[i];
+                }
             }
         }
         return best;
     }
 
-    @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.format("Course{name='%s', instructor='%s', capacity=%d, enrolled=%d, avgGPA=%.2f}",
-                courseName, instructor, students.length, enrolledCount(), courseAverageGPA()));
-        for (Student s : students) {
-            if (s != null) {
-                sb.append("\n  - ").append(s.getName());
+        String result = "Course: " + courseName + ", Instructor: " + instructor
+                + ", Average GPA: " + courseAverageGPA() + "\nStudents:";
+        for (int i = 0; i < students.length; i++) {
+            if (students[i] != null) {
+                result = result + "\n - " + students[i].getName();
             }
         }
-        return sb.toString();
+        return result;
     }
 }
