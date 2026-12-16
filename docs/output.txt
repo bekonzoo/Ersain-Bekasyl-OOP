@@ -1,28 +1,26 @@
-=== Initial state ===
-Student{name='Aigerim Nurlanova', id='S001', major='Computer Science', gpa=0.00, credits=0, honors=false}
+--- Students ---
+Name: Aigerim Nurlanova, ID: S001, Major: Computer Science, GPA: 3.8, Credits: 90
+Name: Daniyar Sakenov, ID: S002, Major: Software Engineering, GPA: 3.2, Credits: 60
+Name: Madina Omarova, ID: S003, Major: Data Science, GPA: 3.9, Credits: 105
+Name: Alikhan Bekov, ID: S004, Major: Computer Science, GPA: 2.9, Credits: 45
+Name: Zarina Kasymova, ID: S005, Major: Information Systems, GPA: 3.5, Credits: 75
 
-=== Students after updates ===
-Student{name='Aigerim Nurlanova', id='S001', major='Computer Science', gpa=3.80, credits=90, honors=true}
-Student{name='Daniyar Sakenov', id='S002', major='Software Engineering', gpa=3.20, credits=60, honors=false}
-Student{name='Madina Omarova', id='S003', major='Data Science', gpa=3.90, credits=105, honors=true}
-Student{name='Alikhan Bekov', id='S004', major='Computer Science', gpa=2.90, credits=45, honors=false}
-Student{name='Zarina Kasymova', id='S005', major='Information Systems', gpa=3.50, credits=75, honors=true}
-
-=== Course ===
-Course{name='Object-Oriented Programming', instructor='Dr. Ivanov', capacity=4, enrolled=4, avgGPA=3.45}
-  - Aigerim Nurlanova
-  - Daniyar Sakenov
-  - Madina Omarova
-  - Alikhan Bekov
-Highest-credit student: Madina Omarova
+--- Course ---
+Course: Object-Oriented Programming, Instructor: Dr. Ivanov, Average GPA: 3.45
+Students:
+ - Aigerim Nurlanova
+ - Daniyar Sakenov
+ - Madina Omarova
+ - Alikhan Bekov
+Highest credit student: Madina Omarova
 Average GPA: 3.45
 
-=== Error handling ===
-Error: index 10 is out of bounds (0..3).
-Caught: GPA must be between 0.0 and 4.0.
-Caught: Credits to add must be positive.
+--- Errors ---
+Wrong index: 10
+Wrong GPA: 5.0
+Credits must be more than 0
 
-=== Array processing ===
+--- Array processing ---
 Top student: Madina Omarova (GPA 3.9)
 Honors students: 3
 Total credits: 375

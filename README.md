@@ -1,94 +1,65 @@
-# Assignment 1: Object-Oriented Student Management System
+# Assignment 1: Student Management System
 
 ## A. Project Overview
 
-This project is a small Java console application that models students and a course. It consists of three classes:
+This is a simple Java console program about students and a course. The project has three classes:
 
-- **`Student`** — stores a student's data (name, ID, major, GPA, credits) and provides methods to update and query it.
-- **`Course`** — holds an array of `Student` objects and calculates course statistics (average GPA, student with the most credits).
-- **`Main`** — the driver program: creates students, modifies their data, builds a course, and processes a `Student[]` array with static methods `getTopStudent`, `countHonors` and `totalCredits`.
+- **Student** - keeps information about one student (name, id, major, GPA, credits).
+- **Course** - keeps an array of students and can count the average GPA and find the student with the most credits.
+- **Main** - the main program. It creates students, changes their GPA and credits, creates a course and prints the results. It also has three static methods for working with an array of students.
 
-**Learned topics used in the project:**
-
-| Topic | Where it is used |
-|---|---|
-| Data types, variables | Fields and local variables (`double gpa`, `int credits`, `String name`) |
-| Conditions | Validation in setters, `isHonors()`, null/index checks |
-| Loops | Averages, maximums, counting in `Course` and `Main` |
-| Arrays | `Student[] students` in `Course`, `Student[] all` in `Main` |
-| Classes, objects, constructors | `Student`, `Course` and their constructors |
-| Encapsulation / data hiding | All fields are `private`, accessed only through getters/setters |
-| Composition | `Course` *has* an array of `Student` objects |
-| Error handling | `IllegalArgumentException` for invalid data, bounds check in `addStudent` |
+Topics used in this project: variables and data types, if/else, loops, arrays, classes and objects, constructors, private fields with getters and setters (encapsulation), and composition (a Course has students inside).
 
 ## B. Class Descriptions
 
 ### Student
 
-**Private fields:** `name`, `id`, `major`, `gpa`, `credits`.
+Private fields: `name`, `id`, `major`, `gpa`, `credits`.
 
-**Constructor:** `Student(String name, String id, String major)` — sets name, ID and major (through validating setters) and initializes `gpa = 0.0`, `credits = 0`.
+Constructor: takes `name`, `id`, `major`. GPA is set to 0.0 and credits to 0.
 
-**Methods:**
-- Getters and setters for all fields. Setters validate input: text fields must not be empty, GPA must be in `[0.0, 4.0]`, credits must not be negative.
-- `addCredits(int c)` — increases credits; `c` must be positive.
-- `updateGPA(double newGPA)` — sets the GPA (validated).
-- `isHonors()` — returns `true` if GPA ≥ 3.5.
-- `toString()` — formatted text with all fields and the honors status.
+Methods:
+- getters and setters for all fields (`setGpa` and `setCredits` check that the value is correct)
+- `addCredits(int c)` - adds credits
+- `updateGPA(double newGPA)` - changes GPA
+- `isHonors()` - returns true if GPA is 3.5 or more
+- `toString()` - returns the student's information as text
 
 ### Course
 
-**Private fields:** `courseName`, `instructor`, `students[]`.
+Private fields: `courseName`, `instructor`, `students[]`.
 
-**Constructor:** `Course(String courseName, String instructor, int size)` — creates an empty roster of the given size.
+Constructor: takes `courseName`, `instructor` and the size of the array.
 
-**Methods:**
-- `addStudent(Student s, int index)` — inserts a student at an index; prints an error and returns `false` for a `null` student or an invalid index.
-- `courseAverageGPA()` — average GPA of enrolled students (0.0 if empty).
-- `highestCreditStudent()` — enrolled student with the most credits (`null` if empty).
-- `toString()` — course summary with the list of enrolled students.
+Methods:
+- `addStudent(Student s, int index)` - puts a student in the array (prints an error if the index is wrong)
+- `courseAverageGPA()` - average GPA of the students
+- `highestCreditStudent()` - student with the most credits
+- `toString()` - information about the course and its students
 
-**Composition:** `Course` owns a `Student[]` array, i.e. a course *has* students. The array is private and is never exposed directly; all access goes through `Course` methods.
+Composition: the Course class has an array of Student objects inside it, so a course "has" students.
 
-### Main (driver)
+### Main
 
-Creates five students, updates their GPAs and credits, prints them, builds a `Course`, prints the highest-credit student and average GPA, demonstrates error handling, and then runs the Part 2 static methods:
+Static methods for the array of students:
+- `getTopStudent(Student[] arr)` - student with the highest GPA
+- `countHonors(Student[] arr)` - number of honors students
+- `totalCredits(Student[] arr)` - total credits of all students
 
-```java
-static Student getTopStudent(Student[] arr)
-static int countHonors(Student[] arr)
-static int totalCredits(Student[] arr)
+## C. How to Compile and Run
+
 ```
-
-## C. Instructions to Compile and Run
-
-From the repository root:
-
-```bash
 cd src
 javac *.java
 java Main
 ```
 
-Or, keeping class files out of the source folder:
-
-```bash
-javac -d out src/*.java
-java -cp out Main
-```
-
-Requires JDK 8 or newer.
-
 ## D. Screenshots
-
-Program output:
 
 ![Program output](docs/screenshots/program-output.png)
 
-The same output as text is in [`docs/output.txt`](docs/output.txt).
-
 ## E. Reflection
 
-While working on this assignment I learned how to design classes with private fields and expose them only through getters and setters, so that an object can never end up in an invalid state — for example, a GPA above 4.0 or negative credits is rejected immediately inside the setter. I also practiced composition by making `Course` hold an array of `Student` objects, and writing loops over arrays that skip empty (`null`) slots.
+In this assignment I learned how to write classes in Java and how to use private fields with getters and setters. I also learned how to use an array of objects inside another class (composition) and how to go through an array with a loop. It was useful to see how a few small classes work together in one program.
 
-The main challenges were handling edge cases — an empty course, `null` students, invalid indexes — and deciding between returning an error value and throwing an exception. I used exceptions for invalid data and a boolean result with a message for a bad index. Encapsulation makes the code easier to maintain: validation lives in one place, internal details can change without breaking `Main`, and each class has a clear responsibility, which is the core benefit of OOP.
+The hardest part for me was working with the array in the Course class, because some places in the array can be empty (null), and I had to check this to avoid errors. Also I had to check the index in addStudent. Encapsulation is good because the data is protected: other classes can't put a wrong GPA directly, they must use the setter, and the check is written only in one place. This makes the code easier to read and to change.
