@@ -60,6 +60,6 @@ java Main
 
 ## E. Reflection
 
-In this assignment I learned how to write classes in Java and how to use private fields with getters and setters. I also learned how to use an array of objects inside another class (composition) and how to go through an array with a loop. It was useful to see how a few small classes work together in one program.
+In this assignment I learned how to write classes in Java and how to use private fields with getters and setters. I also learned how to use an array of objects inside another class and how to go through an array with a loop.
 
-The hardest part for me was working with the array in the Course class, because some places in the array can be empty (null), and I had to check this to avoid errors. Also I had to check the index in addStudent. Encapsulation is good because the data is protected: other classes can't put a wrong GPA directly, they must use the setter, and the check is written only in one place. This makes the code easier to read and to change.
+The hardest part for me was working with the array in the Course class, because some places in the array can be null, and I had to check this to avoid errors. Also I had to check the index in addStudent.
